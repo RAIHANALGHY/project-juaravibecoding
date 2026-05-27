@@ -1,0 +1,2402 @@
+:root {
+    --bg-dark-black: #060610;      /* Latar belakang luar HP sangat gelap (Obsidian Black) */
+    --bg-navy-main: #0b0b1a;       /* Latar belakang dasar HP (Deep Midnight Blue) */
+    --bg-navy-card: #131326;       /* Latar belakang kartu (Dark Obsidian Slate) agar tidak tabrakan */
+    --bg-navy-card-hover: #191933; /* Warna hover kartu */
+    --bg-input: #0a0a17;           /* Kolom input lebih tenggelam & kontras */
+    --text-primary: #FFFFFF;
+    --text-muted: #8c8da3;         /* Teks sekunder abu-abu kebiruan seimbang */
+    --accent-blue: #0099ff;
+    --accent-cyan: #00f0ff;
+    --accent-orange: #ff5c00;
+    --accent-red: #ff334b;
+    --accent-green: #00e676;
+    --gold: #ffd700;
+    --border-color: #383864;       /* Batas kartu tegas & jelas */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-navy-main); /* Latar belakang luar selalu biru gelap malam */
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Simulator Smartphone Frame - KITA NETRALISASI / HILANGKAN WADAH HP */
+.phone-frame {
+    position: relative;
+    width: 100%;         /* Melebar penuh */
+    height: 100vh;       /* Tinggi penuh satu layar */
+    background: none;    /* Hilangkan warna hitam luar */
+    border-radius: 0;    /* Hilangkan sudut lengkung HP */
+    padding: 0;          /* Hilangkan padding */
+    box-shadow: none;    /* Hilangkan bayangan HP */
+    border: none;        /* Hilangkan bingkai/border tebal HP */
+}
+
+.camera-punch-hole {
+    display: none !important;
+}
+
+/* App Container diatur agar melebar penuh 100% tanpa sudut melengkung */
+.app-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-navy-main);
+    border-radius: 0;    /* Ubah dari 36px menjadi 0 agar tidak melengkung */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Responsivitas untuk layar seluler asli */
+@media (max-width: 480px) {
+    body {
+        background-color: var(--bg-navy-main);
+    }
+    .phone-frame {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+        padding: 0;
+        border: none;
+    }
+    .app-container {
+        border-radius: 0;
+    }
+}
+
+/* Layout Layar SPA */
+.screen {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 24px 20px 84px 20px; /* space bottom khusus untuk navbar */
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.screen::-webkit-scrollbar {
+    display: none;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* Global Nav Header */
+.nav-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    min-height: 44px;
+}
+
+.nav-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.back-btn:active {
+    background: var(--bg-navy-card);
+}
+
+.back-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* UI Elements */
+.glow-cyan {
+    color: var(--accent-cyan);
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+.text-glow-blue {
+    color: var(--accent-blue);
+    text-shadow: 0 0 8px rgba(0, 153, 255, 0.3);
+}
+
+.text-glow-red {
+    color: var(--accent-red);
+    text-shadow: 0 0 8px rgba(255, 51, 75, 0.3);
+}
+
+.text-blue { color: var(--accent-blue); }
+.text-cyan { color: var(--accent-cyan); }
+.text-orange { color: var(--accent-orange); }
+.text-red { color: var(--accent-red); }
+.text-purple { color: #8a2be2; }
+.hidden { display: none !important; }
+
+/* Buttons */
+.btn {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: var(--accent-blue);
+    color: var(--text-primary);
+}
+
+.btn-primary:active {
+    background-color: #0077c7;
+    transform: scale(0.98);
+}
+
+.btn-primary-outline {
+    background-color: var(--bg-navy-card);
+    border: 1px solid var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+.btn-primary-outline svg {
+    width: 16px;
+    height: 16px;
+}
+
+.btn-primary-outline:active {
+    background-color: rgba(0, 153, 255, 0.1);
+}
+
+.btn-secondary-outline {
+    background-color: var(--bg-navy-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.btn-secondary-outline:active {
+    background-color: var(--bg-navy-card-hover);
+}
+
+.btn-secondary-outline-small {
+    background: var(--bg-navy-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 8px 16px;
+    font-size: 12px;
+    border-radius: 8px;
+}
+
+/* ==================== SCREEN 1: WELCOME SCREEN ==================== */
+#screen-welcome {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    padding-top: 30px;
+    padding-bottom: 40px;
+}
+
+#screen-welcome.active {
+    display: flex;
+}
+
+.brand-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.logo-wrapper {
+    background-color: #0b0b20;
+    border: 1.5px solid var(--border-color);
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.shield-logo {
+    width: 24px;
+    height: 24px;
+}
+
+.brand-name {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.welcome-hero {
+    text-align: center;
+    width: 100%;
+}
+
+.welcome-hero h1 {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.welcome-selection-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Membagi menjadi 2 kolom simetris di HP */
+    gap: 14px;
+    width: 100%;
+    margin-bottom: 30px; 
+}
+
+.welcome-selection-grid .selection-card {
+    padding: 18px 12px; /* Ukuran pas di HP */
+}
+
+.selection-card {
+    flex: 1;
+    background-color: var(--bg-navy-card);
+    border: 1.5px solid transparent;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* 1. Bingkai Aktif Biru untuk Teks & Gambar (Standar) */
+.selection-card.active-blue {
+    border-color: var(--accent-blue) !important;
+    background-color: rgba(0, 153, 255, 0.04) !important;
+}
+
+/* 2. Bingkai Aktif Ungu untuk Video & Voice (Epic) */
+.selection-card.active-purple {
+    border-color: #8a2be2 !important;
+    background-color: rgba(138, 43, 226, 0.04) !important;
+}
+
+.selection-title {
+    font-size: 14px; 
+    font-weight: 600;
+}
+
+.welcome-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px; /* Diubah dari 70px menjadi 20px agar rapat naik & selalu terlihat */
+}
+
+.auth-link {
+    font-size: 13px;
+    color: #68688a;
+}
+
+.auth-link span {
+    color: #00f0ff;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ==================== SCREEN 2: REGISTER SCREEN ==================== */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.input-group label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.input-group input {
+    width: 100%;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    padding: 14px 16px;
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+    border-color: var(--accent-blue);
+}
+
+/* ==================== SCREEN 3: DEEP TEXT / TEXT ANALYSIS ==================== */
+.content-box {
+    background-color: var(--bg-navy-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.section-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.textarea-container {
+    position: relative;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.textarea-container textarea {
+    width: 100%;
+    height: 180px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px 12px 30px 12px;
+    color: var(--text-primary);
+    font-size: 12px;
+    line-height: 1.5;
+    resize: none;
+    outline: none;
+}
+
+.textarea-container textarea::placeholder {
+    color: #4b4b68;
+}
+
+.char-counter {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.detector-actions {
+    display: flex;
+    flex-direction: column; 
+    gap: 12px;             
+}
+
+.detector-actions .btn-primary-outline {
+    background-color: var(--accent-blue);
+    border: none;
+    color: var(--text-primary);
+}
+
+.detector-actions .btn-primary-outline:active {
+    background-color: #0077c7;
+    transform: scale(0.98);
+}
+
+.detector-actions .btn-secondary-outline svg {
+    width: 18px;   
+    height: 18px;  
+}
+
+/* Hasil Deteksi Instan (Card Bawah) */
+.result-instant-card {
+    background-color: var(--bg-navy-card);
+    border: 1.5px solid var(--border-color);
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 24px;
+}
+
+.instant-card-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+}
+
+.instant-card-body {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.dotted-progress-container {
+    position: relative;
+    width: 72px;
+    height: 72px;
+}
+
+.dotted-ring {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 5px dotted var(--accent-cyan);
+    opacity: 0.85;
+}
+
+.instant-status-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.status-alert-blue {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--accent-blue);
+    letter-spacing: 0.5px;
+}
+
+.status-heading {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 2px 0;
+}
+
+.status-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.instant-card-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 12px;
+}
+
+.metric-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.metric-lbl {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: capitalize;
+}
+
+.metric-val {
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+/* ==================== SCREEN 4: IMAGE FORENSICS ==================== */
+.upload-box-wrapper, .preview-box-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.upload-dashed-card {
+    border: 2px dashed #282855;
+    background-color: var(--bg-navy-card);
+    border-radius: 24px;
+    padding: 40px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    min-height: 280px;
+}
+
+.upload-dashed-card .upload-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin: 8px auto 16px auto;
+    text-align: center;
+    max-width: 220px;
+    line-height: 1.5;
+}
+
+.cloud-icon-bg {
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 153, 255, 0.08);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.cloud-icon-bg svg {
+    width: 28px;
+    height: 28px;
+}
+
+.upload-dashed-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.upload-dashed-card p {
+    font-size: 11px;
+    color: var(--text-muted);
+    max-width: 200px;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+/* Preview Image Area */
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.btn-delete {
+    color: var(--accent-red);
+    cursor: pointer;
+}
+
+.preview-frame {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 260px;
+    background: #000;
+}
+
+.preview-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Laser Scanner Animation */
+.laser-scanner {
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(180deg, var(--accent-cyan), transparent);
+    box-shadow: 0 0 10px var(--accent-cyan);
+    left: 0;
+    top: 0;
+    display: none;
+    animation: laser-anim 1.5s infinite ease-in-out;
+    z-index: 5;
+}
+
+@keyframes laser-anim {
+    0% { top: 0%; }
+    50% { top: 98%; }
+    100% { top: 0%; }
+}
+
+/* ==================== SCREEN 5: TEXT RESULTS ADJUSTMENT ==================== */
+.radial-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.radial-fill {
+    stroke-linecap: flat;
+}
+
+.radial-inner-text {
+    font-size: 26px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.status-badge-blue {
+    background-color: #142246;
+    color: #00d2ff;
+    padding: 8px 24px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 8px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.result-summary-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    max-width: 280px;
+    line-height: 1.5;
+}
+
+.detailed-analysis-container {
+    margin-top: 10px;
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.detailed-lbl {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.analyzed-text-view {
+    background-color: var(--bg-navy-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+    min-height: 80px; /* Diubah agar ramping */
+    text-align: left;
+    line-height: 1.6;
+}
+
+.result-button-group {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 12px;
+    width: 100%;
+    margin-top: 12px;   /* Merapat ke atas */
+    margin-bottom: 8px; 
+}
+
+.btn-salin {
+    background-color: #141b35;
+    border: 1px solid #232c4e;
+    color: var(--text-primary);
+}
+
+.btn-salin:active {
+    background-color: #0e1327;
+}
+
+.btn-pindai {
+    background-color: #00a8ff;
+    color: var(--text-primary);
+}
+
+.btn-pindai:active {
+    background-color: #008cd4;
+}
+
+.result-button-group .btn svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+}
+
+/* ==================== SCREEN 5A: TEXT RESULTS ==================== */
+.result-gauge-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.radial-gauge-container {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin-bottom: 16px;
+}
+
+.radial-svg {
+    transform: rotate(-90deg);
+}
+
+.radial-fill {
+    stroke-linecap: round;
+}
+
+.radial-inner-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.status-badge-orange {
+    background-color: rgba(255, 92, 0, 0.12);
+    color: var(--accent-orange);
+    border: 1px solid rgba(255, 92, 0, 0.25);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.result-summary-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    max-width: 250px;
+    line-height: 1.4;
+}
+
+.metrics-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.mini-metric-card {
+    background-color: var(--bg-navy-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.mini-lbl {
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+.mini-val {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.detailed-analysis-box {
+    background-color: var(--bg-navy-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.detailed-analysis-box h4 {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.analyzed-text-view {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text-primary);
+}
+
+.result-button-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;  
+    gap: 12px;                      
+    width: 100%;
+}
+
+.result-button-group .btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0; 
+}
+
+/* ==================== SCREEN 5B: IMAGE RESULTS ==================== */
+#preview-container-image, .result-image-holder {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 300px;
+    background: #02020a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 35px;
+    width: 100%;
+}
+
+#preview-container-image img, .result-image-holder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.laser-scanner-static {
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background-color: var(--accent-red);
+    box-shadow: 0 0 10px var(--accent-red);
+    top: 30%;
+}
+
+.main-result-card {
+    background-color: var(--bg-navy-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 16px;
+}
+
+.lbl-dimmed {
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+.status-warning-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 2px;
+    margin-bottom: 14px;
+}
+
+.confidence-bar-wrapper {
+    margin-bottom: 12px;
+}
+
+.bar-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.progress-bar-track {
+    width: 100%;
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-blue), #50e4ff);
+    border-radius: 10px;
+}
+
+.status-explanation {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.detailed-analysis-grid {
+    display: flex;
+    gap: 12px;
+}
+
+.analysis-card {
+    flex: 1;
+    background-color: var(--bg-navy-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.icon-indicator-red {
+    width: 30px;
+    height: 30px;
+    background-color: rgba(255, 51, 75, 0.1);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--accent-red);
+}
+
+.icon-indicator-red svg, .icon-indicator-green svg {
+    width: 16px;
+    height: 16px;
+}
+
+.icon-indicator-green {
+    width: 30px;
+    height: 30px;
+    background-color: rgba(0, 230, 118, 0.1);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--accent-green);
+}
+
+.analysis-card-content span {
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+.analysis-card-content h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+/* ==================== SCREEN 6A: HISTORY SCREEN ==================== */
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+}
+
+.search-box svg {
+    width: 18px;
+    height: 18px;
+}
+
+.search-box input {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    outline: none;
+    font-size: 13px;
+    width: 100%;
+}
+
+.history-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.history-tab-btn {
+    background-color: var(--bg-navy-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.history-tab-btn.active {
+    background-color: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: var(--text-primary);
+}
+
+.history-list-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history-item-card {
+    background-color: var(--bg-navy-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.item-visual {
+    width: 48px;
+    height: 48px;
+    background-color: var(--bg-input);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.item-img-placeholder, .item-text-placeholder {
+    color: var(--accent-blue);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.item-img-placeholder svg, .item-text-placeholder svg {
+    width: 20px;
+    height: 20px;
+}
+
+.item-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.item-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+    max-width: 240px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.item-status {
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+/* ==================== SCREEN 6B: SETTING SCREEN ==================== */
+.profile-card-wrapper {
+    background-color: var(--bg-navy-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.profile-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 10px;
+    border: 2px solid var(--gold);
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-name {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.profile-email {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+
+.premium-upgrade-card {
+    background: radial-gradient(circle at top right, #302008 0%, #17152a 100%);
+    border: 1px solid #7c6020;
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 24px;
+}
+
+.premium-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.premium-header h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.crown-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.premium-upgrade-card p {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    line-height: 1.4;
+}
+
+.preferences-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pref-section-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.pref-item {
+    background-color: var(--bg-navy-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.pref-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pref-left span {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.pref-icon-orange, .pref-icon-green, .pref-icon-purple {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pref-icon-orange { background-color: rgba(255, 92, 0, 0.1); color: var(--accent-orange); }
+.pref-icon-green { background-color: rgba(0, 230, 118, 0.1); color: var(--accent-green); }
+.pref-icon-purple { background-color: rgba(138, 43, 226, 0.1); color: var(--text-purple); }
+
+.pref-icon-orange svg, .pref-icon-green svg, .pref-icon-purple svg {
+    width: 14px;
+    height: 14px;
+}
+
+.chevron-right {
+    width: 14px;
+    height: 14px;
+    color: var(--text-muted);
+}
+
+
+/* ==================== GLOBAL: BOTTOM NAVIGATION BAR ==================== */
+.bottom-nav-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 72px;
+    background-color: #08081a;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding-bottom: env(safe-area-inset-bottom);
+    z-index: 1000;
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 500;
+    flex: 1;
+    height: 100%;
+    justify-content: center;
+    transition: color 0.2s;
+}
+
+.nav-item svg {
+    width: 20px;
+    height: 20px;
+}
+
+.nav-item.active {
+    color: var(--accent-cyan);
+}/* ==================== TAMBAHAN KHUSUS WELCOME SCREEN BIAR PRESISI ==================== */
+#screen-welcome {
+    display: none; /* Default bawaan */
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between; /* Membuat jarak simetris atas-tengah-bawah */
+    height: 100%;
+    padding-top: 30px;
+    padding-bottom: 40px;
+}
+
+#screen-welcome.active {
+    display: flex; /* Aktif menggunakan flexbox layout */
+}
+
+.brand-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.welcome-hero {
+    text-align: center;
+    width: 100%;
+}
+
+.welcome-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px; /* Diubah dari 70px menjadi 20px agar rapat naik & selalu terlihat */
+}
+
+.auth-link {
+    font-size: 13px;
+    color: #68688a;
+}
+
+.auth-link span {
+    color: #00f0ff;
+    text-decoration: underline;
+    cursor: pointer;
+}
+/* CONTAINER SCANNER BASE */
+.scan-active {
+    position: relative;
+}
+
+/* GARIS LASER SCANNER COCOK UNTUK CODESECURITY */
+.scan-active {
+    position: relative;
+}
+
+/* ==================== KELANJUTAN CSS YANG DITAMBAHKAN (KODE UTUH) ==================== */
+
+/* GARIS LASER SCANNER COCOK UNTUK CODESECURITY */
+.scan-active::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #00e5ff, #0084ff, #00e5ff, transparent);
+    box-shadow: 0 0 15px #00e5ff, 0 0 25px #0084ff;
+    z-index: 50;
+    animation: laserScanEffect 2s ease-in-out infinite;
+}
+
+/* EFEK OVERLAY AGAK GELAP SAAT SCANNING */
+.scan-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 132, 255, 0.08);
+    z-index: 40;
+    pointer-events: none;
+    animation: pulseOverlay 1s ease-in-out infinite alternate;
+}
+
+/* ==================== ANIMASI GAUGING LINGKARAN DINAMIS ==================== */
+.screen.active .radial-fill {
+    animation: fillDynamicGauge 1.8s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes fillDynamicGauge {
+    from {
+        stroke-dashoffset: 301.6; /* Lingkaran kosong */
+    }
+    to {
+        stroke-dashoffset: var(--target-offset, 75.4); /* Berhenti sesuai skor dinamis */
+    }
+}
+
+/* Kelas warna dinamis lingkaran persentase teks */
+.ring-green-dark { stroke: #007a3d !important; } /* 0% - 20% (Hijau Tua) */
+.ring-lime { stroke: #c6ff00 !important; }       /* 20% - 40% (Hijau Kekuningan) */
+.ring-yellow { stroke: #ffd600 !important; }     /* 40% - 60% (Kuning) */
+.ring-orange { stroke: #ff5c00 !important; }     /* 60% - 80% (Oranye) */
+.ring-red { stroke: #ff334b !important; }        /* 80% - 100% (Merah) */
+
+/* LOGIKA ANIMASI LASER GERAK NAIK TURUN */
+@keyframes laserScanEffect {
+    0% { top: 0%; }
+    50% { top: 100%; }
+    100% { top: 0%; }
+}
+
+@keyframes pulseOverlay {
+    0% { opacity: 0.3; }
+    100% { opacity: 0.7; }
+}
+
+/* ==================== WARNA DINAMIS PROBALITAS GAMBAR ==================== */
+.bg-det-green { background-color: #00e676 !important; }
+.bg-det-lime { background-color: #c6ff00 !important; }
+.bg-det-yellow { background-color: #ffd600 !important; }
+.bg-det-orange { background-color: #ff5c00 !important; }
+.bg-det-red { background-color: #ff334b !important; }
+
+.text-det-green { color: #00e676 !important; }
+.text-det-lime { color: #c6ff00 !important; }
+.text-det-yellow { color: #ffd600 !important; }
+.text-det-orange { color: #ff5c00 !important; }
+.text-det-red { color: #ff334b !important; }
+
+/* ==================== TOGGLE SWITCH & INTERACTIVE SETTINGS ==================== */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #21214a;
+    transition: .3s ease;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s ease;
+}
+
+input:checked + .slider {
+    background-color: var(--accent-cyan);
+}
+
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* Radio Button & Active State */
+.radio-indicator {
+    transition: all 0.2s ease;
+}
+.pref-item.active-option {
+    border-color: var(--accent-cyan) !important;
+}
+
+/* ==================== KUNCI UKURAN IKON WELCOME SCREEN ==================== */
+.selection-icon-box {
+    width: 46px !important;  
+    height: 46px !important; 
+    border-radius: 12px;
+    background: #141433;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+}
+
+.selection-icon-box svg {
+    width: 22px !important;
+    height: 22px !important;
+    stroke: currentColor;
+    fill: none;
+}
+
+/* ==================== PERBAIKAN RESPONSIVE DESKTOP & MOBILE ==================== */
+
+/* Secara bawaan di HP: Sembunyikan seluruh isi sidebar desktop */
+.desktop-sidebar-content {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    /* 1. Reset Bingkai HP di Laptop */
+    .phone-frame {
+        width: 100vw;
+        height: 100vh;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+    }
+    
+    .app-container {
+        border-radius: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Sembunyikan Lubang Kamera HP di Laptop */
+    .camera-punch-hole {
+        display: none !important;
+    }
+
+    /* 2. Sembunyikan Tombol Navigasi HP (Mobile-Only) */
+    .mobile-only {
+        display: none !important;
+    }
+
+    /* 3. Tampilkan & Atur Struktur Sidebar Desktop di Pojok Kiri */
+    .bottom-nav-bar {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 240px !important;
+        height: 100vh !important;
+        border-top: none !important;
+        border-right: 1px solid var(--border-color) !important;
+        background-color: #08081a !important;
+        z-index: 1000 !important;
+        display: flex !important; /* Paksa tampil sebagai sidebar */
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+    }
+
+    .desktop-sidebar-content {
+        display: flex !important;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        padding: 24px 16px;
+        box-sizing: border-box;
+        gap: 20px;
+        overflow-y: auto;
+    }
+
+    /* Brand Logo */
+    .sidebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+        padding-left: 12px;
+    }
+
+    .sidebar-brand .brand-name {
+        font-size: 18px;
+        font-weight: 700;
+        color: #fff;
+    }
+
+    /* Menu Groups */
+    .sidebar-menu-group {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .menu-group-title {
+        font-size: 10px;
+        font-weight: 600;
+        color: #68688a;
+        margin-bottom: 8px;
+        padding-left: 12px;
+        letter-spacing: 0.5px;
+    }
+
+    .sidebar-menu-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 6px 14px;
+        border-radius: 12px;
+        color: #a0a0c5;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .sidebar-menu-item:hover, .sidebar-menu-item.active {
+        background-color: var(--bg-navy-card);
+        color: #fff;
+    }
+
+    .sidebar-menu-item svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+    }
+
+    /* Sidebar Promo Card */
+    .sidebar-promo-card {
+        background: radial-gradient(circle at top right, #1f1f4e 0%, #131326 100%);
+        border: 1px solid #2d2d6b;
+        border-radius: 16px;
+        padding: 16px;
+        margin-top: auto; /* Memaksa kartu melayang ke bawah sebelum profil */
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .sidebar-promo-card strong {
+        font-size: 12px;
+        color: #fff;
+    }
+
+    .sidebar-promo-card p {
+        font-size: 10px;
+        color: var(--text-muted);
+        line-height: 1.4;
+    }
+
+    /* Profile Footer di bagian bawah sidebar */
+    .sidebar-profile-footer {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border-radius: 14px;
+        background-color: #131326;
+        cursor: pointer;
+        border: 1px solid var(--border-color);
+        transition: all 0.2s ease;
+        margin-top: 8px;
+    }
+
+    .sidebar-profile-footer:hover {
+        background-color: var(--bg-navy-card-hover);
+        border-color: var(--accent-cyan);
+    }
+
+    .profile-text-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .profile-text-info strong {
+        font-size: 12px;
+        color: #fff;
+    }
+
+    .profile-text-info span {
+        font-size: 10px;
+        color: var(--text-muted);
+        max-width: 130px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* 4. Geser Konten Halaman ke Kanan sebesar 290px agar tidak tertumpuk sidebar */
+    .screen {
+        padding: 40px 50px 40px 290px !important; 
+        width: 100%;
+        height: 100vh;
+        overflow-y: auto;
+        display: none !important;
+        box-sizing: border-box;
+    }
+
+    .screen.active {
+        display: flex !important;
+    }
+
+    /* Atur semua halaman agar rata tengah di area kosong sebelah kanan sidebar */
+    #screen-welcome.active {
+        display: flex !important;
+        max-width: 900px;
+        margin: 0 auto !important; /* Tetap seimbang di tengah area kosong samping sidebar */
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .welcome-selection-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 16px;
+        width: 100%;
+    }
+
+    .welcome-selection-grid .selection-card {
+        padding: 24px 16px !important;
+    }
+
+    /* TEMPELKAN KODE INI DI BARIS PALING AKHIR (BARIS TERBAWAH) FILE style.css ANDA */
+
+@media (min-width: 1024px) {
+    /* Selektor super spesifik untuk memaksa halaman teks menjadi satu kolom vertikal rata tengah */
+    #screen-detector-text.screen.active {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;   /* Mengetengahkan seluruh kartu */
+        max-width: 1200px !important;      /* Membatasi lebar agar tetap ramping seimbang */
+        margin: 0 auto !important;        /* Berada tepat di tengah area kosong samping sidebar */
+        gap: 20px !important;             /* Jarak pas antar-kartu dari atas ke bawah */
+    }
+
+    #screen-detector-text.screen.active .nav-header {
+        width: 100% !important;
+    }
+
+    #screen-detector-text.screen.active .content-box,
+    #screen-detector-text.screen.active .result-instant-card {
+        width: 100% !important;
+        margin-top: 0 !important;
+    }
+}
+
+    /* TEMPELKAN KODE INI DI BARIS PALING AKHIR (BARIS TERBAWAH) FILE style.css ANDA */
+
+@media (min-width: 1024px) {
+    /* Selektor super spesifik (.screen.active) untuk memaksa perubahan visual tanpa konflik */
+    #screen-detector-image.screen.active {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;   /* Mengetengahkan seluruh kartu */
+        max-width: 1200px !important;      /* Membatasi lebar agar tetap ramping */
+        margin: 0 auto !important;        /* Berada tepat di tengah area kosong samping sidebar */
+        gap: 20px !important;             /* Jarak pas antar-kartu dari atas ke bawah */
+    }
+
+    #screen-detector-image.screen.active .nav-header {
+        width: 100% !important;
+    }
+
+    #screen-detector-image.screen.active #image-upload-state,
+    #screen-detector-image.screen.active #image-preview-state,
+    #screen-detector-image.screen.active #image-upload-result-panel,
+    #screen-detector-image.screen.active #image-preview-result-panel {
+        width: 100% !important;
+        margin-top: 0 !important;
+    }
+}
+
+    #screen-result-text.active {
+        display: grid !important;
+        max-width: 1000px;
+        margin: 0 auto !important;
+        grid-template-columns: 1.2fr 1.8fr;
+        gap: 30px;
+        align-content: start;
+    }
+
+    #screen-result-text.active .nav-header {
+        grid-column: span 2;
+    }
+
+    #screen-result-text.active .result-gauge-section {
+        grid-column: 1;
+        background-color: var(--bg-navy-card);
+        border: 1px solid var(--border-color);
+        padding: 30px 20px;
+        border-radius: 24px;
+        height: fit-content;
+    }
+
+    #screen-result-text.active .metrics-cards-grid,
+    #screen-result-text.active .detailed-analysis-container,
+    #screen-result-text.active .result-button-group {
+        grid-column: 2;
+    }
+
+    #screen-settings.active {
+        display: grid !important;
+        max-width: 1100px;
+        margin: 0 auto !important;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 30px;
+        align-content: start;
+    }
+
+    #screen-settings.active .nav-header {
+        grid-column: span 2;
+    }
+
+    #screen-settings.active .profile-card-wrapper,
+    #screen-settings.active .premium-upgrade-card {
+        grid-column: 1;
+    }
+
+    #screen-settings.active .preferences-container {
+        grid-column: 2;
+        margin-top: 0 !important;
+    }
+
+    #screen-settings.active div[style*="margin-top: 32px"],
+    #screen-settings.active div[style*="margin-top: 24px"] {
+        grid-column: 2;
+        margin-top: 16px !important;
+    }
+
+    #screen-history.active, 
+    #screen-switch-account.active, 
+    #screen-upgrade-tier.active,
+    #screen-setting-notifikasi.active,
+    #screen-setting-sensitivitas.active,
+    #screen-setting-feedback.active,
+    #screen-setting-bagikan.active,
+    #screen-setting-hapus.active,
+    #screen-setting-bantuan.active,
+    #screen-setting-nilai.active {
+        max-width: 650px;
+        margin: 0 auto !important;
+    }
+
+    /* TAMBAHKAN BARIS INI TEPAT DI DALAM BLOK @media (min-width: 1024px) DI STYLE.CSS */
+
+    /* Desain Tombol Anak Sub-Menu */
+    .sidebar-sub-item {
+        display: flex;
+        align-items: center;
+        padding: 8px 14px;
+        border-radius: 8px;
+        color: #8c8da3;
+        font-size: 11px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .sidebar-sub-item:hover, .sidebar-sub-item.active {
+        background-color: rgba(255, 255, 255, 0.03);
+        color: var(--accent-cyan);
+    }
+
+    /* Otomatis sembunyikan sub-menu saat sidebar mengecil (.collapsed) */
+    .bottom-nav-bar.collapsed #analysis-submenu {
+        display: none !important;
+    }
+}
+
+    /* 1. Sembunyikan tombol navigasi mobile bawaan agar tidak menumpuk di atas sidebar */
+    #nav-btn-analysis, 
+    #nav-btn-history, 
+    #nav-btn-setting {
+        display: none !important;
+    }
+
+    /* 2. Sembunyikan tombol keluar/kembali (back-btn <) di pojok kiri atas seluruh halaman khusus di desktop */
+    .back-btn {
+        display: none !important;
+    }
+
+
+    .sidebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+        padding-left: 12px;
+    }
+
+    .sidebar-brand .brand-name {
+        font-size: 18px;
+        font-weight: 700;
+        color: #fff;
+    }
+
+    .sidebar-menu-group {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .menu-group-title {
+        font-size: 10px;
+        font-weight: 600;
+        color: #68688a;
+        margin-bottom: 8px;
+        padding-left: 12px;
+        letter-spacing: 0.5px;
+    }
+
+    .sidebar-menu-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 6px 14px;
+        border-radius: 12px;
+        color: #a0a0c5;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .sidebar-menu-item:hover, .sidebar-menu-item.active {
+        background-color: var(--bg-navy-card);
+        color: #fff;
+    }
+
+    .sidebar-menu-item svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+    }
+
+    .sidebar-promo-card {
+        background: radial-gradient(circle at top right, #1f1f4e 0%, #131326 100%);
+        border: 1px solid #2d2d6b;
+        border-radius: 16px;
+        padding: 16px;
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .sidebar-promo-card strong {
+        font-size: 12px;
+        color: #fff;
+    }
+
+    .sidebar-promo-card p {
+        font-size: 10px;
+        color: var(--text-muted);
+        line-height: 1.4;
+    }
+
+    .sidebar-profile-footer {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border-radius: 14px;
+        background-color: #131326;
+        cursor: pointer;
+        border: 1px solid var(--border-color);
+        transition: all 0.2s ease;
+        margin-top: 8px;
+    }
+
+    .sidebar-profile-footer:hover {
+        background-color: var(--bg-navy-card-hover);
+        border-color: var(--accent-cyan);
+    }
+
+    .profile-text-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .profile-text-info strong {
+        font-size: 12px;
+        color: #fff;
+    }
+
+    .profile-text-info span {
+        font-size: 10px;
+        color: var(--text-muted);
+        max-width: 130px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Collapsed Sidebar */
+    .bottom-nav-bar {
+        transition: width 0.3s cubic-bezier(0.1, 0.8, 0.2, 1) !important;
+    }
+
+    .screen {
+        transition: padding-left 0.3s cubic-bezier(0.1, 0.8, 0.2, 1) !important;
+    }
+
+    .bottom-nav-bar.collapsed {
+        width: 72px !important;
+    }
+
+    .bottom-nav-bar.collapsed ~ .screen {
+        padding-left: 122px !important;
+    }
+
+    .bottom-nav-bar.collapsed .brand-name,
+    .bottom-nav-bar.collapsed .menu-group-title,
+    .bottom-nav-bar.collapsed .sidebar-text,
+    .bottom-nav-bar.collapsed .sidebar-promo-card {
+        display: none !important;
+    }
+
+    .bottom-nav-bar.collapsed .sidebar-menu-item {
+        justify-content: center;
+        padding: 10px 0 !important;
+    }
+
+    .bottom-nav-bar.collapsed .sidebar-brand {
+        justify-content: center !important;
+        padding-left: 0 !important;
+    }
+
+    .bottom-nav-bar.collapsed .sidebar-brand-logo {
+        display: none !important;
+    }
+
+    .bottom-nav-bar.collapsed .sidebar-profile-footer {
+        justify-content: center !important;
+        padding: 8px !important;
+    }
+    
+/* TEMPELKAN KODE INI DI BARIS PALING AKHIR (BARIS TERBAWAH) FILE style.css ANDA */
+
+@media (min-width: 1024px) {
+    /* Menyelaraskan lebar halaman Scan History menjadi 1000px rata tengah */
+    #screen-history.screen.active {
+        max-width: 1200px !important; /* Diubah dari 650px menjadi 1000px */
+        margin: 0 auto !important;     /* Terpusat dengan rapi di samping sidebar */
+    }
+}
+
+/* GANTI BLOK SCREEN-SETTINGS DI BARIS PALING BAWAH STYLE.CSS DENGAN INI */
+
+@media (min-width: 1024px) {
+    /* Menyelaraskan struktur lebar, margin, dan padding halaman Setting agar IDENTIK dengan halaman Analysis */
+    #screen-settings.screen.active {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;   /* Mengetengahkan seluruh komponen */
+        max-width: 1200px !important;     /* Lebar disamakan persis 1000px */
+        margin: 0 auto !important;        /* Terpusat simetris di tengah */
+        padding: 40px 50px 40px 290px !important; /* Kembalikan padding-left 290px agar identik dengan halaman lain */
+        width: 100% !important;
+        gap: 24px !important;             /* Jarak antar-komponen */
+    }
+
+    /* Memastikan semua komponen di dalam mengikuti lebar kontainer luar */
+    #screen-settings.screen.active .nav-header,
+    #screen-settings.screen.active .profile-card-wrapper,
+    #screen-settings.screen.active .premium-upgrade-card,
+    #screen-settings.screen.active .preferences-container {
+        width: 100% !important;
+        max-width: 100% !important;       /* Mengikuti lebar maksimal kontainer luar */
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        grid-column: auto !important;     /* Reset grid */
+    }
+
+    /* Penyelarasan tombol keluar & legal footer */
+    #screen-settings.screen.active div[style*="margin-top: 32px"],
+    #screen-settings.screen.active div[style*="margin-top: 24px"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-top: 24px !important;
+        grid-column: auto !important;     /* Reset grid */
+    }
+}
+
+/* TEMPELKAN KODE INI DI BARIS PALING AKHIR (BARIS TERBAWAH) FILE style.css ANDA */
+
+@media (min-width: 1024px) {
+    /* Menyelaraskan sub-halaman Notifikasi Push agar 1000px lebar dan tepat rata tengah simetris */
+    #screen-setting-notifikasi.screen.active {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;   /* Mengetengahkan seluruh komponen */
+        max-width: 1200px !important;     /* Lebar disamakan persis (1000px) */
+        margin: 0 auto !important;        /* Terpusat simetris di tengah */
+        padding: 40px 50px 40px 290px !important; /* Kembalikan padding-left 290px agar identik dengan halaman lain */
+        width: 100% !important;
+        gap: 24px !important;
+    }
+
+    /* Memastikan semua komponen di dalam mengikuti lebar 1000px kontainer luar */
+    #screen-setting-notifikasi.screen.active .nav-header,
+    #screen-setting-notifikasi.screen.active .preferences-container {
+        width: 100% !important;
+        max-width: 100% !important;       /* Mengikuti lebar maksimal kontainer luar */
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+}
+
+/* TEMPELKAN KODE MASTER GABUNGAN INI DI BARIS PALING AKHIR FILE style.css ANDA */
+
+@media (min-width: 1024px) {
+    /* Menyelaraskan seluruh sub-halaman pengaturan agar berlebar 1000px & rata tengah simetris */
+    #screen-setting-notifikasi.screen.active,
+    #screen-setting-sensitivitas.screen.active,
+    #screen-setting-feedback.screen.active,
+    #screen-setting-bagikan.screen.active,
+    #screen-setting-hapus.screen.active,
+    #screen-setting-bantuan.screen.active,
+    #screen-setting-nilai.screen.active,
+    #screen-switch-account.screen.active,
+    #screen-upgrade-tier.screen.active {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;   /* Mengetengahkan seluruh komponen */
+        max-width: 1200px !important;     /* Lebar disamakan persis (1000px) */
+        margin: 0 auto !important;        /* Terpusat simetris di tengah */
+        padding: 40px 50px 40px 290px !important; /* Jarak padding kiri identik */
+        width: 100% !important;
+        gap: 24px !important;
+    }
+
+    /* Memastikan semua kontainer di dalam sub-halaman ini melebar seimbang penuh */
+    #screen-setting-notifikasi.screen.active .nav-header,
+    #screen-setting-notifikasi.screen.active .preferences-container,
+    #screen-setting-sensitivitas.screen.active .nav-header,
+    #screen-setting-sensitivitas.screen.active .preferences-container,
+    #screen-setting-feedback.screen.active .nav-header,
+    #screen-setting-feedback.screen.active .preferences-container,
+    #screen-setting-bagikan.screen.active .nav-header,
+    #screen-setting-bagikan.screen.active .preferences-container,
+    #screen-setting-hapus.screen.active .nav-header,
+    #screen-setting-hapus.screen.active .preferences-container,
+    #screen-setting-bantuan.screen.active .nav-header,
+    #screen-setting-bantuan.screen.active .preferences-container,
+    #screen-setting-nilai.screen.active .nav-header,
+    #screen-setting-nilai.screen.active .preferences-container,
+    #screen-switch-account.screen.active .nav-header,
+    #screen-switch-account.screen.active .preferences-container,
+    #screen-upgrade-tier.screen.active .nav-header,
+    #screen-upgrade-tier.screen.active .tier-card {
+        width: 100% !important;
+        max-width: 100% !important;       /* Mengikuti kontainer utama */
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+}
+ 
+.sensitivity-option {
+    display: flex !important;
+    align-items: center !important;     /* Menyejajarkan posisi tombol bulat & teks tepat di tengah secara vertikal */
+    justify-content: flex-start !important; /* Merapatkan seluruh konten ke pojok kiri secara rapi */
+    gap: 16px !important;               /* Mengatur jarak aman yang pas antara tombol bulat & teks di kanannya */
+    padding: 16px !important;
+}
+
+.sensitivity-option div {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    text-align: left !important;        /* Memastikan teks tetap rata kiri */
+}
+
+/* TEMPELKAN KODE INI DI BARIS PALING AKHIR (BARIS TERBAWAH) FILE style.css ANDA */
+
+@media (min-width: 1024px) {
+    /* Menyelaraskan sub-halaman Pilih Paket Pro agar 1000px lebar dan tepat rata tengah simetris */
+    #screen-upgrade-tier.screen.active {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;   /* Mengetengahkan seluruh komponen di dalamnya */
+        max-width: 1200px !important;     /* Lebar disamakan persis (1000px) */
+        margin: 0 auto !important;        /* Terpusat simetris di tengah */
+        padding: 40px 50px 40px 290px !important; /* Jarak padding kiri identik */
+        width: 100% !important;
+        gap: 24px !important;
+    }
+
+    /* KUNCI UTAMA: Memaksa DIV pembungkus perantara kartu agar ikut melebar penuh 100% */
+    #screen-upgrade-tier.screen.active > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 20px !important;             /* Celah antar-kartu di desktop */
+    }
+
+    /* Memaksa semua kartu tier di dalamnya mengembang penuh seimbang 100% mengikuti 1000px kontainer */
+    #screen-upgrade-tier.screen.active .nav-header,
+    #screen-upgrade-tier.screen.active .tier-card {
+        width: 100% !important;
+        max-width: 100% !important;       /* Mengikuti lebar maksimal kontainer luar */
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* TEMPELKAN KODE INI DI BARIS PALING AKHIR (BARIS TERBAWAH) FILE style.css ANDA */
+
+@media (min-width: 1024px) {
+    /* Menyelaraskan sub-halaman Ganti Akun agar 1000px lebar dan tepat rata tengah simetris */
+    #screen-switch-account.screen.active {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;   /* Mengetengahkan seluruh komponen di dalamnya */
+        max-width: 1000px !important;     /* Lebar disamakan persis (1000px) */
+        margin: 0 auto !important;        /* Terpusat simetris di tengah */
+        padding: 40px 50px 40px 290px !important; /* Jarak padding kiri identik */
+        width: 100% !important;
+        gap: 24px !important;
+    }
+
+    /* KUNCI UTAMA: Memaksa DIV pembungkus perantara kartu akun agar melebar penuh 100% */
+    #screen-switch-account.screen.active > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 16px !important;             /* Celah antar-kartu akun */
+    }
+
+    /* Memaksa semua kartu akun dan tombol tambah di dalamnya mengembang seimbang penuh 100% */
+    #screen-switch-account.screen.active .nav-header,
+    #screen-switch-account.screen.active .btn,
+    #screen-switch-account.screen.active div[onclick*="switchUserAccount"] {
+        width: 100% !important;
+        max-width: 100% !important;       /* Mengikuti lebar maksimal kontainer luar */
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* TEMPELKAN KODE INI DI BARIS PALING AKHIR (BARIS TERBAWAH) FILE style.css ANDA */
+
+@media (min-width: 1024px) {
+    /* Menyetel halaman Welcome agar berlebar 1000px rata tengah & lebih renggang lapang */
+    #screen-welcome.screen.active {
+        max-width: 1000px !important;     /* Lebar disamakan persis (1000px) */
+        margin: 0 auto !important;        /* Terpusat simetris di tengah */
+        gap: 50px !important;             /* Merenggangkan jarak vertikal atas-bawah antara Logo, Tagline, Grid, dan Tombol */
+        justify-content: center !important;
+        align-items: center !important;
+    }
+
+    /* Merenggangkan celah horizontal antar-kartu pilihan fitur */
+    #screen-welcome.screen.active .welcome-selection-grid {
+        gap: 24px !important;             /* Ditambah dari 16px ke 24px agar lebih renggang */
+    }
+
+    /* Memperbesar ukuran padding kartu agar terlihat lebih megah & lapang */
+    #screen-welcome.screen.active .welcome-selection-grid .selection-card {
+        padding: 32px 20px !important;    /* Diperbesar agar kartu terlihat gagah & tidak mepet */
+    }
+}
+
+/* Menyembunyikan navigasi bawah hanya di layar HP (lebar maksimal 1023px) saat Welcome & Register aktif */
+
+/* ==================== TAMBAHKAN INI DI BARIS PALING BAWAH FILE style.css ANDA ==================== */
+
+/* HP: Sembunyikan semua isi sidebar desktop secara default di HP */
+.desktop-sidebar-content {
+    display: none;
+}
+
+/* ==================== SCREEN ATURAN DI LAYAR HP (DI BAWAH 1023px) ==================== */
+@media (max-width: 1023px) {
+    /* Munculkan tombol garis 3 di pojok kiri atas */
+    #mobile-hamburger-btn {
+        display: flex !important;
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: #131326;
+        border: 1px solid var(--border-color);
+        color: #fff;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 998; /* Di bawah z-index laci sidebar (1000) */
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    /* Di HP, hilangkan semua tombol kembali < pojok kiri atas agar bersih */
+    .back-btn {
+        display: none !important;
+    }
+
+    /* Ubah navigasi bawah menjadi Laci Sidebar Geser di HP */
+    .bottom-nav-bar {
+        position: fixed !important;
+        left: -240px !important; /* Tersembunyi di luar layar sebelah kiri */
+        top: 0 !important;
+        width: 240px !important;
+        height: 100vh !important;
+        background-color: #08081a !important;
+        border-right: 1px solid var(--border-color) !important;
+        border-top: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        padding-top: 0 !important;
+        z-index: 1000 !important;
+        bottom: auto !important;
+        right: auto !important;
+    }
+
+    /* Ketika tombol garis 3 ditekan, tambahkan kelas .open agar laci bergeser masuk */
+    .bottom-nav-bar.open {
+        left: 0 !important;
+    }
+
+    /* Tampilkan isi sidebar di HP */
+    .desktop-sidebar-content {
+        display: flex !important;
+        flex-direction: column !important; /* KUNCI UTAMA: Membuat semua menu berjejer lurus ke bawah di HP */
+        width: 100% !important;
+        height: 100% !important;
+        padding: 24px 16px !important;
+        gap: 20px !important;
+        box-sizing: border-box !important;
+        overflow-y: auto !important;       /* Mengaktifkan scroll di dalam laci jika layar HP pendek */
+    }
+
+    /* Sembunyikan tombol kolaps garis 3 milik desktop saat dibuka di HP */
+    #sidebar-toggle-btn {
+        display: none !important;
+    }
+}
+
+/* ==================== SCREEN ATURAN DI LAYAR DESKTOP (1024px Ke Atas) ==================== */
+@media (min-width: 1024px) {
+    /* Sembunyikan tombol navigasi mobile bawaan agar tidak menumpuk di atas sidebar */
+    #nav-btn-analysis, 
+    #nav-btn-history, 
+    #nav-btn-setting {
+        display: none !important;
+    }
+
+    /* Sembunyikan tombol keluar/kembali (back-btn <) di pojok kiri atas seluruh halaman khusus di desktop */
+    .back-btn {
+        display: none !important;
+    }
+
+    /* Sidebar Kiri Tetap Permanen di Desktop */
+    .bottom-nav-bar {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 240px !important;
+        height: 100vh !important;
+        border-top: none !important;
+        border-right: 1px solid var(--border-color) !important;
+        background-color: #08081a !important;
+        z-index: 1000 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        padding-top: 40px !important;
+        gap: 16px !important;
+        bottom: auto !important;
+        right: auto !important;
+    }
+
+    /* Geser Konten Halaman ke Kanan sebesar 290px */
+    .screen {
+        padding: 40px 50px 40px 290px !important; 
+        width: 100%;
+        height: 100vh;
+        overflow-y: auto;
+        display: none !important;
+        box-sizing: border-box;
+    }
+
+    .screen.active {
+        display: flex !important;
+    }
+}
+
+/* TEMPELKAN KODE INI DI BARIS PALING AKHIR (BARIS TERBAWAH) FILE style.css ANDA */
+
+/* Memaksa ukuran sub-menu Analysis Teks & Gambar selalu ramping (11px) di HP & Laptop */
+.sidebar-sub-item {
+    display: flex !important;
+    align-items: center !important;
+    padding: 6px 14px 6px 28px !important; /* Jarak indentasi menjorok ke dalam */
+    border-radius: 8px;
+    color: #8c8da3 !important;
+    font-size: 11px !important;            /* Ukuran font diperkecil secara paksa agar ramping */
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sidebar-sub-item:hover, 
+.sidebar-sub-item.active {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+    color: var(--accent-cyan) !important;
+}
