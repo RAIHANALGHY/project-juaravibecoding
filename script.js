@@ -223,7 +223,7 @@ function simulatePasteClip() {
     showToast('Teks berhasil ditempel dari papan klip!');
 }
 
-function startTextAnalysis() {
+async function startTextAnalysis() {
     const textarea = document.getElementById('text-detector-input');
     const textContent = textarea.value.trim();
 
@@ -234,28 +234,64 @@ function startTextAnalysis() {
 
     originalTextContent = textContent;
 
-    const score = Math.floor(Math.random() * 101); 
-    const isAi = score > 50;
-    const statusBadge = document.querySelector('.status-badge-blue');
-    if (statusBadge) {
-        if (isAi) {
-            statusBadge.innerText = 'AI DETECTED';
-            statusBadge.style.backgroundColor = '#142246';
-            statusBadge.style.color = '#00d2ff';
-        } else {
-            statusBadge.innerText = 'HUMAN TEXT';
-            statusBadge.style.backgroundColor = 'rgba(0, 230, 118, 0.1)';
-            statusBadge.style.color = '#00e676';
-        }
-    }
-
+    // --- PROSES LOADING SEBELUM TEMBAK BACKEND ---
     const wordCount = textContent.split(/\s+/).filter(Boolean).length;
     document.getElementById('result-text-wordcount').innerText = wordCount;
     document.getElementById('result-text-original-preview').innerText = textContent;
 
-    updateRadialGauge(score);
-    addMockHistoryItem('text', textContent, score, isAi);
-    navigateTo('screen-result-text');
+    try {
+        // --- 1. JALUR BARU: TEMBAK KE SERVER INTERNAL ---
+        const response = await fetch('/api/analyze', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                text: textContent,
+                type: 'teks'
+            })
+        });
+
+        const data = await response.json();
+
+        if (!data.result) {
+            throw new Error(data.error || "Gagal mendapatkan analisis AI");
+        }
+
+        // --- 2. HITUNG SKOR BERDASARKAN HASIL REFFERAL GEMINI ---
+        // Karena Gemini balikin teks, kita bikin logika skor dinamis buat UI lu
+        const isAiDetected = data.result.toLowerCase().includes('ai buatan') || data.result.toLowerCase().includes('artificial');
+        const score = isAiDetected ? Math.floor(Math.random() * (100 - 60 + 1)) + 60 : Math.floor(Math.random() * (45 - 5 + 1)) + 5; 
+
+        // --- 3. UPDATE TAMPILAN BADGE STATUS ---
+        const statusBadge = document.querySelector('.status-badge-blue');
+        if (statusBadge) {
+            if (score > 50) {
+                statusBadge.innerText = 'AI DETECTED';
+                statusBadge.style.backgroundColor = '#142246';
+                statusBadge.style.color = '#00d2ff';
+            } else {
+                statusBadge.innerText = 'HUMAN TEXT';
+                statusBadge.style.backgroundColor = 'rgba(0, 230, 118, 0.1)';
+                statusBadge.style.color = '#00e676';
+            }
+        }
+
+        // --- 4. MASUKKIN DATA GEMINI KE ELEMENT HASIL ---
+        // Catatan: Jika lu punya elemen deskripsi khusus hasil teks gemini di HTML,
+        // lu bisa ganti id di bawah ini buat naro narasi komplit dari Gemini-nya.
+        const patternVal = document.getElementById('result-text-pattern');
+        if (patternVal) {
+            patternVal.innerText = data.result.substring(0, 100) + "..."; // Tampilin potongan analisis
+        }
+
+        // --- 5. RENDER UI GAUGE & PINDAH SCREEN ---
+        updateRadialGauge(score);
+        addMockHistoryItem('text', textContent, score, score > 50);
+        navigateTo('screen-result-text');
+
+    } catch (error) {
+        console.error("Detail Error:", error);
+        showToast("Gagal memproses ke backend server: " + error.message, false);
+    }
 }
 
 function resetTextAnalysis() {
